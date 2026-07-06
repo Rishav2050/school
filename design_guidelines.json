@@ -1,0 +1,178 @@
+{
+  "design_system": {
+    "name": "Academia Minimal",
+    "description": "A clean, Swiss-inspired design system for school management. Focuses on high legibility, data density without clutter, and a calming, professional color palette.",
+    "theme": "light",
+    "typography": {
+      "font_family": {
+        "heading": "Manrope, sans-serif",
+        "body": "Inter, sans-serif",
+        "mono": "JetBrains Mono, monospace"
+      },
+      "scale": {
+        "h1": "text-4xl font-bold tracking-tight text-slate-900",
+        "h2": "text-3xl font-semibold tracking-tight text-slate-900",
+        "h3": "text-2xl font-semibold tracking-tight text-slate-900",
+        "h4": "text-xl font-semibold tracking-tight text-slate-900",
+        "body_large": "text-lg font-normal leading-relaxed text-slate-700",
+        "body": "text-base font-normal leading-relaxed text-slate-600",
+        "small": "text-sm font-medium text-slate-500",
+        "tiny": "text-xs font-semibold uppercase tracking-wider text-slate-400"
+      }
+    },
+    "colors": {
+      "palette": {
+        "primary": {
+          "DEFAULT": "#0F172A",
+          "foreground": "#F8FAFC",
+          "description": "Slate 900 - Deep, authoritative academic blue-black."
+        },
+        "secondary": {
+          "DEFAULT": "#F1F5F9",
+          "foreground": "#0F172A",
+          "description": "Slate 100 - Soft background for secondary actions."
+        },
+        "accent": {
+          "DEFAULT": "#3B82F6",
+          "foreground": "#FFFFFF",
+          "description": "Blue 500 - Primary interaction color (links, active states)."
+        },
+        "background": "#FFFFFF",
+        "foreground": "#0F172A",
+        "muted": {
+          "DEFAULT": "#F8FAFC",
+          "foreground": "#64748B"
+        },
+        "border": "#E2E8F0",
+        "input": "#E2E8F0",
+        "ring": "#94A3B8",
+        "success": "#10B981",
+        "warning": "#F59E0B",
+        "error": "#EF4444"
+      },
+      "gradients": {
+        "dashboard_card": "bg-gradient-to-br from-white to-slate-50",
+        "active_nav": "bg-slate-100 text-slate-900"
+      }
+    },
+    "spacing": {
+      "container_padding": "p-6 md:p-8 lg:p-12",
+      "section_gap": "gap-8",
+      "item_gap": "gap-4"
+    },
+    "borders": {
+      "radius": {
+        "default": "rounded-lg",
+        "small": "rounded-md",
+        "large": "rounded-xl",
+        "full": "rounded-full"
+      },
+      "width": "border",
+      "color": "border-slate-200"
+    },
+    "shadows": {
+      "card": "shadow-sm hover:shadow-md transition-shadow duration-200",
+      "dropdown": "shadow-lg border border-slate-100",
+      "header": "shadow-sm backdrop-blur-md bg-white/80"
+    },
+    "motion": {
+      "transition": "transition-all duration-200 ease-in-out",
+      "hover_lift": "hover:-translate-y-0.5 hover:shadow-md",
+      "fade_in": "animate-in fade-in duration-500 slide-in-from-bottom-4"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-slate-900 text-white hover:bg-slate-800 shadow-sm h-10 px-4 rounded-md font-medium transition-colors",
+      "secondary": "bg-white text-slate-900 border border-slate-200 hover:bg-slate-50 shadow-sm h-10 px-4 rounded-md font-medium transition-colors",
+      "ghost": "bg-transparent text-slate-600 hover:bg-slate-100 hover:text-slate-900 h-10 px-4 rounded-md font-medium transition-colors",
+      "destructive": "bg-red-500 text-white hover:bg-red-600 shadow-sm h-10 px-4 rounded-md font-medium transition-colors"
+    },
+    "inputs": {
+      "default": "flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm ring-offset-white file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
+      "label": "text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 mb-2 block text-slate-700"
+    },
+    "cards": {
+      "wrapper": "rounded-xl border border-slate-200 bg-white text-slate-950 shadow-sm",
+      "header": "flex flex-col space-y-1.5 p-6",
+      "title": "text-lg font-semibold leading-none tracking-tight",
+      "content": "p-6 pt-0"
+    },
+    "tables": {
+      "wrapper": "w-full overflow-auto rounded-lg border border-slate-200 shadow-sm",
+      "table": "w-full caption-bottom text-sm",
+      "header_row": "border-b border-slate-200 bg-slate-50/50 hover:bg-slate-50/50",
+      "header_cell": "h-12 px-4 text-left align-middle font-medium text-slate-500 [&:has([role=checkbox])]:pr-0",
+      "row": "border-b border-slate-200 transition-colors hover:bg-slate-50/50 data-[state=selected]:bg-slate-50",
+      "cell": "p-4 align-middle [&:has([role=checkbox])]:pr-0 text-slate-700"
+    },
+    "sidebar": {
+      "wrapper": "fixed left-0 top-0 z-40 h-screen w-64 border-r border-slate-200 bg-white",
+      "link": "flex items-center gap-3 rounded-lg px-3 py-2 text-slate-500 transition-all hover:text-slate-900 hover:bg-slate-100",
+      "link_active": "flex items-center gap-3 rounded-lg px-3 py-2 bg-slate-100 text-slate-900 font-medium"
+    }
+  },
+  "layout_strategies": {
+    "dashboard_grid": "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6",
+    "bento_grid": "grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[minmax(180px,auto)]",
+    "page_wrapper": "min-h-screen bg-slate-50/50 pl-64",
+    "content_container": "container mx-auto p-8 max-w-7xl"
+  },
+  "assets": {
+    "images": {
+      "login_hero": {
+        "url": "https://images.pexels.com/photos/8199596/pexels-photo-8199596.jpeg",
+        "alt": "Students studying in a modern library",
+        "usage": "Full height image on the left side of the login page"
+      },
+      "dashboard_widget_1": {
+        "url": "https://images.pexels.com/photos/5306446/pexels-photo-5306446.jpeg",
+        "alt": "Diverse students group",
+        "usage": "Cover image for 'Students' card or widget"
+      },
+      "school_building": {
+        "url": "https://images.pexels.com/photos/34840277/pexels-photo-34840277.jpeg",
+        "alt": "Modern school architecture",
+        "usage": "Header background or 'School Info' section"
+      }
+    },
+    "icons": {
+      "library": "lucide-react",
+      "mapping": {
+        "dashboard": "LayoutDashboard",
+        "students": "Users",
+        "teachers": "GraduationCap",
+        "classes": "BookOpen",
+        "attendance": "CalendarCheck",
+        "grades": "FileSpreadsheet",
+        "settings": "Settings",
+        "logout": "LogOut",
+        "add": "Plus",
+        "edit": "Pencil",
+        "delete": "Trash2",
+        "search": "Search",
+        "filter": "Filter"
+      }
+    }
+  },
+  "instructions_to_main_agent": [
+    "1. THEME SETUP: Update 'tailwind.config.js' to use the Slate color palette defined in 'colors.palette'. Ensure 'border-radius' is set to 0.5rem.",
+    "2. FONT SETUP: Import 'Manrope' and 'Inter' from Google Fonts in 'index.css'. Apply 'Manrope' to headings and 'Inter' to body.",
+    "3. LAYOUT: Implement the 'Sidebar' layout. The sidebar should be fixed (w-64), and the main content should have 'pl-64' to avoid overlap.",
+    "4. COMPONENTS: Use Shadcn UI components. Customize them to match the 'Academia Minimal' style (remove heavy shadows, use Slate-200 for borders).",
+    "5. DASHBOARD: Use the 'bento_grid' strategy for the main dashboard. Create widgets for 'Total Students', 'Total Teachers', 'Attendance Rate', etc.",
+    "6. TABLES: For Student/Teacher lists, use the 'tables' styles. Ensure rows have hover effects and actions (Edit/Delete) are clearly visible but not distracting.",
+    "7. FORMS: Use 'react-hook-form' with 'zod' (already installed). Style inputs with the 'inputs.default' class.",
+    "8. TOASTS: Use 'sonner' for all notifications (success/error).",
+    "9. LOGIN: Create a split-screen login page. Left side: 'login_hero' image. Right side: Login form.",
+    "10. DATA-TESTID: Add 'data-testid' to all interactive elements (buttons, inputs, links) for testing."
+  ],
+  "universal_guidelines": [
+    "Do not use gradients for backgrounds unless specified.",
+    "Avoid 'Inter' for headings; use 'Manrope'.",
+    "Use 'Slate' (gray-blue) scale for all neutrals, never pure gray.",
+    "Ensure all text has a contrast ratio of at least 4.5:1.",
+    "Use 'lucide-react' for all icons.",
+    "Always implement 'hover' and 'focus' states for interactive elements."
+  ]
+}
