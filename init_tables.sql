@@ -1,0 +1,131 @@
+-- Drop tables if they exist
+BEGIN
+   EXECUTE IMMEDIATE 'DROP TABLE grades';
+EXCEPTION
+   WHEN OTHERS THEN
+      IF SQLCODE != -942 THEN
+         RAISE;
+      END IF;
+END;
+/
+
+BEGIN
+   EXECUTE IMMEDIATE 'DROP TABLE attendance';
+EXCEPTION
+   WHEN OTHERS THEN
+      IF SQLCODE != -942 THEN
+         RAISE;
+      END IF;
+END;
+/
+
+BEGIN
+   EXECUTE IMMEDIATE 'DROP TABLE classes';
+EXCEPTION
+   WHEN OTHERS THEN
+      IF SQLCODE != -942 THEN
+         RAISE;
+      END IF;
+END;
+/
+
+BEGIN
+   EXECUTE IMMEDIATE 'DROP TABLE teachers';
+EXCEPTION
+   WHEN OTHERS THEN
+      IF SQLCODE != -942 THEN
+         RAISE;
+      END IF;
+END;
+/
+
+BEGIN
+   EXECUTE IMMEDIATE 'DROP TABLE students';
+EXCEPTION
+   WHEN OTHERS THEN
+      IF SQLCODE != -942 THEN
+         RAISE;
+      END IF;
+END;
+/
+
+BEGIN
+   EXECUTE IMMEDIATE 'DROP TABLE admins';
+EXCEPTION
+   WHEN OTHERS THEN
+      IF SQLCODE != -942 THEN
+         RAISE;
+      END IF;
+END;
+/
+
+-- Create tables
+CREATE TABLE admins (
+   id VARCHAR2(36) PRIMARY KEY,
+   username VARCHAR2(100) UNIQUE NOT NULL,
+   password_hash VARCHAR2(255) NOT NULL,
+   created_at VARCHAR2(50) NOT NULL
+);
+
+CREATE TABLE students (
+   id VARCHAR2(36) PRIMARY KEY,
+   name VARCHAR2(100) NOT NULL,
+   grade VARCHAR2(50) NOT NULL,
+   email VARCHAR2(150) UNIQUE NOT NULL,
+   phone VARCHAR2(50) NOT NULL,
+   enrollment_date VARCHAR2(50) NOT NULL,
+   address VARCHAR2(255) NOT NULL,
+   parent_contact VARCHAR2(50) NOT NULL,
+   password_hash VARCHAR2(255) NOT NULL,
+   class_id VARCHAR2(36),
+   created_at VARCHAR2(50) NOT NULL
+);
+
+CREATE TABLE teachers (
+   id VARCHAR2(36) PRIMARY KEY,
+   name VARCHAR2(100) NOT NULL,
+   subjects CLOB NOT NULL,
+   email VARCHAR2(150) UNIQUE NOT NULL,
+   phone VARCHAR2(50) NOT NULL,
+   join_date VARCHAR2(50) NOT NULL,
+   qualification VARCHAR2(100) NOT NULL,
+   password_hash VARCHAR2(255) NOT NULL,
+   created_at VARCHAR2(50) NOT NULL
+);
+
+CREATE TABLE classes (
+   id VARCHAR2(36) PRIMARY KEY,
+   name VARCHAR2(100) NOT NULL,
+   grade VARCHAR2(50) NOT NULL,
+   section VARCHAR2(50) NOT NULL,
+   teacher_id VARCHAR2(36),
+   teacher_name VARCHAR2(100),
+   students_count NUMBER DEFAULT 0 NOT NULL,
+   created_at VARCHAR2(50) NOT NULL
+);
+
+CREATE TABLE attendance (
+   id VARCHAR2(36) PRIMARY KEY,
+   student_id VARCHAR2(36) NOT NULL,
+   student_name VARCHAR2(100) NOT NULL,
+   class_id VARCHAR2(36) NOT NULL,
+   class_name VARCHAR2(100) NOT NULL,
+   "date" VARCHAR2(50) NOT NULL,
+   status VARCHAR2(50) NOT NULL,
+   created_at VARCHAR2(50) NOT NULL
+);
+
+CREATE TABLE grades (
+   id VARCHAR2(36) PRIMARY KEY,
+   student_id VARCHAR2(36) NOT NULL,
+   student_name VARCHAR2(100) NOT NULL,
+   class_id VARCHAR2(36) NOT NULL,
+   subject VARCHAR2(100) NOT NULL,
+   marks NUMBER(10, 2) NOT NULL,
+   max_marks NUMBER(10, 2) NOT NULL,
+   exam_type VARCHAR2(100) NOT NULL,
+   "date" VARCHAR2(50) NOT NULL,
+   created_at VARCHAR2(50) NOT NULL
+);
+
+EXIT;
